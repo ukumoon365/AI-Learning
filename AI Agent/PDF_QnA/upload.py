@@ -3,7 +3,8 @@ import streamlit as st
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
+from transformers import AutoTokenizer
+from langchain_huggingface import HuggingFaceEmbeddings
 
 def init_page():
     st.set_page_config(page_title="Upload PDF(s)", page_icon="📄")
@@ -14,17 +15,6 @@ def init_messages():
     clear_button = st.sidebar.button("DB 초기화", key="clear")
     if clear_button and "vectorstore" in st.session_state:
         del st.session_state.vectorstore
-
-
-
-import streamlit as st
-import fitz
-
-from transformers import AutoTokenizer
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
-
 
 # 임베딩 모델 로드
 @st.cache_resource
